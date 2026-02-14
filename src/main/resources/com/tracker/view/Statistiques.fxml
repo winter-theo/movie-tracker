@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tracker.controller.StatistiquesController"
+            stylesheets="@../css/style.css"
+            prefWidth="900" prefHeight="700">
+
+    <!-- En-tête -->
+    <top>
+        <VBox styleClass="header">
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="📊 Statistiques du Tracker" styleClass="app-title">
+                    <font>
+                        <Font name="System Bold" size="22"/>
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="🔄 Rafraîchir" onAction="#rafraichir" styleClass="btn-secondary"/>
+            </HBox>
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+        </VBox>
+    </top>
+
+    <!-- Contenu -->
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true">
+            <VBox spacing="20">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <!-- Statistiques générales -->
+                <VBox styleClass="stats-section">
+                    <Label text="Vue d'ensemble" styleClass="section-title">
+                        <font>
+                            <Font name="System Bold" size="16"/>
+                        </font>
+                    </Label>
+
+                    <GridPane hgap="30" vgap="15">
+                        <padding>
+                            <Insets top="15"/>
+                        </padding>
+
+                        <!-- Ligne 1 -->
+                        <VBox styleClass="stat-box" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="Total de contenus" styleClass="stat-title"/>
+                            <Label fx:id="totalContenusLabel" text="0" styleClass="stat-number"/>
+                        </VBox>
+
+                        <VBox styleClass="stat-box" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="Films" styleClass="stat-title"/>
+                            <Label fx:id="totalFilmsLabel" text="0" styleClass="stat-number"/>
+                        </VBox>
+
+                        <VBox styleClass="stat-box" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                            <Label text="Séries" styleClass="stat-title"/>
+                            <Label fx:id="totalSeriesLabel" text="0" styleClass="stat-number"/>
+                        </VBox>
+
+                        <VBox styleClass="stat-box" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                            <Label text="Note moyenne" styleClass="stat-title"/>
+                            <Label fx:id="noteMoyenneLabel" text="0.0 / 5 ⭐" styleClass="stat-number"/>
+                        </VBox>
+
+                        <!-- Ligne 2 -->
+                        <VBox styleClass="stat-box" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                            <Label text="Vus" styleClass="stat-title"/>
+                            <Label fx:id="contenusVusLabel" text="0" styleClass="stat-number stat-vus"/>
+                        </VBox>
+
+                        <VBox styleClass="stat-box" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <Label text="En cours" styleClass="stat-title"/>
+                            <Label fx:id="contenusEnCoursLabel" text="0" styleClass="stat-number stat-encours"/>
+                        </VBox>
+
+                        <VBox styleClass="stat-box" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                            <Label text="À voir" styleClass="stat-title"/>
+                            <Label fx:id="contenusAVoirLabel" text="0" styleClass="stat-number stat-avoir"/>
+                        </VBox>
+
+                        <VBox styleClass="stat-box" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                            <Label text="Watchlist" styleClass="stat-title"/>
+                            <Label fx:id="watchlistLabel" text="0" styleClass="stat-number"/>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+
+                <!-- Progression par statut -->
+                <VBox styleClass="stats-section" spacing="12">
+                    <Label text="Répartition par statut" styleClass="section-title">
+                        <font>
+                            <Font name="System Bold" size="16"/>
+                        </font>
+                    </Label>
+
+                    <!-- Vus -->
+                    <VBox spacing="5">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="Vus" prefWidth="100" styleClass="progress-label"/>
+                            <ProgressBar fx:id="vusProgressBar" progress="0" 
+                                       prefWidth="400" styleClass="progress-vus"/>
+                            <Label fx:id="vusPercentLabel" text="0%" styleClass="progress-percent"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- En cours -->
+                    <VBox spacing="5">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="En cours" prefWidth="100" styleClass="progress-label"/>
+                            <ProgressBar fx:id="enCoursProgressBar" progress="0" 
+                                       prefWidth="400" styleClass="progress-encours"/>
+                            <Label fx:id="enCoursPercentLabel" text="0%" styleClass="progress-percent"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- À voir -->
+                    <VBox spacing="5">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="À voir" prefWidth="100" styleClass="progress-label"/>
+                            <ProgressBar fx:id="aVoirProgressBar" progress="0" 
+                                       prefWidth="400" styleClass="progress-avoir"/>
+                            <Label fx:id="aVoirPercentLabel" text="0%" styleClass="progress-percent"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+
+                <!-- Graphiques -->
+                <GridPane hgap="20" vgap="20">
+                    <!-- Graphique en camembert -->
+                    <VBox styleClass="chart-container" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="Distribution des statuts" styleClass="chart-title">
+                            <font>
+                                <Font name="System Bold" size="14"/>
+                            </font>
+                        </Label>
+                        <PieChart fx:id="statutPieChart" legendVisible="true" 
+                                 prefHeight="300" prefWidth="400"/>
+                    </VBox>
+
+                    <!-- Graphique en barres -->
+                    <VBox styleClass="chart-container" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="Top 10 des genres" styleClass="chart-title">
+                            <font>
+                                <Font name="System Bold" size="14"/>
+                            </font>
+                        </Label>
+                        <BarChart fx:id="genreBarChart" prefHeight="300" prefWidth="400"
+                                 categoryGap="10" barGap="3">
+                            <xAxis>
+                                <CategoryAxis side="BOTTOM" label="Genre"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis side="LEFT" label="Nombre"/>
+                            </yAxis>
+                        </BarChart>
+                    </VBox>
+                </GridPane>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

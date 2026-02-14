@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tracker.controller.MainController"
+            stylesheets="@../css/style.css">
+
+    <!-- En-tête -->
+    <top>
+        <VBox styleClass="header">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Label text="🎬 Tracker de Films et Séries" styleClass="app-title">
+                    <font>
+                        <Font name="System Bold" size="24"/>
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="➕ Ajouter" onAction="#ouvrirFormulaireAjout" styleClass="btn-primary"/>
+                <Button text="📊 Statistiques" onAction="#ouvrirStatistiques" styleClass="btn-secondary"/>
+            </HBox>
+            
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+        </VBox>
+    </top>
+
+    <!-- Contenu principal -->
+    <center>
+        <VBox spacing="15">
+            <!-- Panneau de filtres -->
+            <VBox styleClass="filter-panel">
+                <Label text="Filtres de recherche" styleClass="section-title">
+                    <font>
+                        <Font name="System Bold" size="16"/>
+                    </font>
+                </Label>
+                
+                <GridPane hgap="15" vgap="10">
+                    <!-- Ligne 1 -->
+                    <Label text="Recherche:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="rechercheField" promptText="Titre du film ou série..." 
+                              GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="250"/>
+                    
+                    <Label text="Type:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                    <ComboBox fx:id="typeComboBox" promptText="Tous les types" 
+                             GridPane.columnIndex="3" GridPane.rowIndex="0" prefWidth="150"/>
+                    
+                    <!-- Ligne 2 -->
+                    <Label text="Genre:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <ComboBox fx:id="genreComboBox" promptText="Tous les genres" 
+                             GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="250"/>
+                    
+                    <Label text="Statut:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                    <ComboBox fx:id="statutComboBox" promptText="Tous les statuts" 
+                             GridPane.columnIndex="3" GridPane.rowIndex="1" prefWidth="150"/>
+                    
+                    <!-- Ligne 3 -->
+                    <CheckBox fx:id="watchlistCheckBox" text="Dans ma watchlist uniquement" 
+                             GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2"/>
+                    
+                    <HBox spacing="10" alignment="CENTER_RIGHT" 
+                         GridPane.columnIndex="2" GridPane.rowIndex="2" GridPane.columnSpan="2">
+                        <Button fx:id="rechercherButton" text="🔍 Rechercher" styleClass="btn-primary"/>
+                        <Button fx:id="reinitialiserButton" text="🔄 Réinitialiser" styleClass="btn-secondary"/>
+                    </HBox>
+                </GridPane>
+                
+                <padding>
+                    <Insets top="15" right="15" bottom="15" left="15"/>
+                </padding>
+            </VBox>
+
+            <!-- Statistiques rapides -->
+            <HBox spacing="20" styleClass="stats-panel">
+                <VBox alignment="CENTER" styleClass="stat-card">
+                    <Label fx:id="totalLabel" text="Total: 0" styleClass="stat-value"/>
+                </VBox>
+                <VBox alignment="CENTER" styleClass="stat-card">
+                    <Label fx:id="filmsLabel" text="Films: 0" styleClass="stat-value"/>
+                </VBox>
+                <VBox alignment="CENTER" styleClass="stat-card">
+                    <Label fx:id="seriesLabel" text="Séries: 0" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+
+            <!-- Table des contenus -->
+            <TableView fx:id="contenusTableView" VBox.vgrow="ALWAYS" styleClass="content-table">
+                <columns>
+                    <TableColumn fx:id="titreColumn" text="Titre" prefWidth="200" minWidth="150"/>
+                    <TableColumn fx:id="typeColumn" text="Type" prefWidth="80" minWidth="80"/>
+                    <TableColumn fx:id="genreColumn" text="Genre" prefWidth="120" minWidth="100"/>
+                    <TableColumn fx:id="anneeColumn" text="Année" prefWidth="80" minWidth="70"/>
+                    <TableColumn fx:id="statutColumn" text="Statut" prefWidth="100" minWidth="90"/>
+                    <TableColumn fx:id="noteColumn" text="Note" prefWidth="60" minWidth="60"/>
+                    <TableColumn fx:id="progressionColumn" text="Progression" prefWidth="150" minWidth="120"/>
+                    <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="220" minWidth="220"/>
+                </columns>
+                
+                <placeholder>
+                    <Label text="Aucun contenu trouvé" styleClass="placeholder-text"/>
+                </placeholder>
+            </TableView>
+
+            <padding>
+                <Insets top="15" right="20" bottom="20" left="20"/>
+            </padding>
+        </VBox>
+    </center>
+
+    <!-- Pied de page -->
+    <bottom>
+        <HBox alignment="CENTER" styleClass="footer">
+            <Label text="© 2026 Tracker de Films et Séries - JavaFX Application"/>
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+        </HBox>
+    </bottom>
+
+</BorderPane>

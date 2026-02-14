@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tracker.controller.FormContenuController"
+      spacing="15" styleClass="form-container"
+      stylesheets="@../css/style.css">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Titre du formulaire -->
+    <Label text="Informations du contenu" styleClass="form-title">
+        <font>
+            <Font name="System Bold" size="18"/>
+        </font>
+    </Label>
+
+    <Separator/>
+
+    <!-- Formulaire -->
+    <GridPane hgap="15" vgap="12">
+        <!-- Titre -->
+        <Label text="Titre *" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="form-label"/>
+        <TextField fx:id="titreField" promptText="Ex: Inception" 
+                  GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="300"/>
+
+        <!-- Type -->
+        <Label text="Type *" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="form-label"/>
+        <ComboBox fx:id="typeComboBox" promptText="Sélectionner..." 
+                 GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="300"/>
+
+        <!-- Année de sortie -->
+        <Label text="Année" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="form-label"/>
+        <TextField fx:id="anneeField" promptText="Ex: 2010" 
+                  GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="300"/>
+
+        <!-- Réalisateur -->
+        <Label text="Réalisateur" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="form-label"/>
+        <TextField fx:id="realisateurField" promptText="Ex: Christopher Nolan" 
+                  GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="300"/>
+
+        <!-- Genre -->
+        <Label text="Genre" GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="form-label"/>
+        <ComboBox fx:id="genreComboBox" promptText="Sélectionner..." 
+                 GridPane.columnIndex="1" GridPane.rowIndex="4" prefWidth="300"/>
+
+        <!-- Statut -->
+        <Label text="Statut" GridPane.columnIndex="0" GridPane.rowIndex="5" styleClass="form-label"/>
+        <ComboBox fx:id="statutComboBox" promptText="Sélectionner..." 
+                 GridPane.columnIndex="1" GridPane.rowIndex="5" prefWidth="300"/>
+
+        <!-- Note -->
+        <Label text="Note" GridPane.columnIndex="0" GridPane.rowIndex="6" styleClass="form-label"/>
+        <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="6">
+            <Slider fx:id="noteSlider" min="0" max="5" value="0" 
+                   showTickMarks="true" showTickLabels="true" 
+                   majorTickUnit="1" minorTickCount="0" snapToTicks="true"/>
+            <Label fx:id="noteLabel" text="0 ⭐" styleClass="note-label"/>
+        </VBox>
+
+        <!-- Watchlist -->
+        <Label text="Watchlist" GridPane.columnIndex="0" GridPane.rowIndex="7" styleClass="form-label"/>
+        <CheckBox fx:id="watchlistCheckBox" text="Ajouter à ma watchlist" 
+                 GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+    </GridPane>
+
+    <!-- Synopsis -->
+    <VBox spacing="5">
+        <Label text="Synopsis" styleClass="form-label"/>
+        <TextArea fx:id="synopsisArea" promptText="Description du contenu..." 
+                 prefHeight="100" wrapText="true"/>
+    </VBox>
+
+    <Separator/>
+
+    <!-- Champs spécifiques aux séries -->
+    <VBox fx:id="serieFieldsBox" spacing="12" styleClass="serie-section">
+        <Label text="Informations de série" styleClass="section-subtitle">
+            <font>
+                <Font name="System Bold" size="14"/>
+            </font>
+        </Label>
+
+        <GridPane hgap="15" vgap="10">
+            <!-- Saisons -->
+            <Label text="Saisons totales *" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="saisonsTotalesField" promptText="Ex: 5" text="1"
+                      GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="100"/>
+
+            <Label text="Saisons vues" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+            <TextField fx:id="saisonsVuesField" promptText="Ex: 3" text="0"
+                      GridPane.columnIndex="3" GridPane.rowIndex="0" prefWidth="100"/>
+
+            <!-- Épisodes -->
+            <Label text="Épisodes totaux *" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="episodesTotauxField" promptText="Ex: 62" text="1"
+                      GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="100"/>
+
+            <Label text="Épisodes vus" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+            <TextField fx:id="episodesVusField" promptText="Ex: 30" text="0"
+                      GridPane.columnIndex="3" GridPane.rowIndex="1" prefWidth="100"/>
+        </GridPane>
+    </VBox>
+
+    <!-- Boutons -->
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <padding>
+            <Insets top="10"/>
+        </padding>
+        
+        <Button fx:id="annulerButton" text="Annuler" styleClass="btn-secondary" 
+               prefWidth="120"/>
+        <Button fx:id="enregistrerButton" text="Enregistrer" styleClass="btn-primary" 
+               prefWidth="120"/>
+    </HBox>
+
+    <!-- Note en bas -->
+    <Label text="* Champs obligatoires" styleClass="note-text">
+        <font>
+            <Font size="11" name="System Italic"/>
+        </font>
+    </Label>
+
+</VBox>
